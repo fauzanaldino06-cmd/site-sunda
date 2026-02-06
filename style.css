@@ -1,0 +1,95 @@
+
+:root{
+  /* background image — letakan foto sekolah di assets/images/school.jpg */
+  --bg-image: url('../images/school.jpg');
+  --bg-overlay: rgba(6,10,28,0.45);
+
+  
+  --primary:#0B6E4F; /* deep jungle green */
+  --secondary:#FF6B6B; /* coral */
+  --accent:#FFD166; /* warm yellow */
+  --accent-2:#6BCB77; /* bright green */
+  --muted:#5A5A66;
+  --card:#fff;
+  --glass: rgba(255,255,255,0.65);
+  --shadow: 0 10px 30px rgba(16,24,40,0.12);
+  font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#111;
+  font-family:Nunito, Arial, sans-serif;
+  min-height:100vh;
+  position:relative;
+  background:linear-gradient(180deg,#fff,#FEFDF8);
+}
+
+/* full-bleed background photo with subtle overlay and blur */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:-2;
+  background-image:var(--bg-image);
+  background-size:cover;background-position:center center;
+  filter:brightness(.85) saturate(1.05) contrast(.98);
+}
+body::after{
+  content:'';position:fixed;inset:0;z-index:-1;background:var(--bg-overlay);backdrop-filter:blur(2px);
+}
+
+.container{max-width:1100px;margin:0 auto;padding:28px}
+
+/* Header with colorful gradient and floating pattern */
+.site-header{background:linear-gradient(90deg,var(--primary), #0F8A66);color:#fff;box-shadow:var(--shadow)}
+.site-header .container{display:flex;align-items:center;justify-content:space-between}
+.brand{margin:0;font-family:'Baloo 2', cursive;font-size:1.6rem;letter-spacing:0.4px}
+.site-header nav a{color:#fff;margin-left:14px;text-decoration:none;padding:8px 12px;border-radius:999px;transition:transform .18s, background .18s, box-shadow .18s}
+.site-header nav a:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,0.12)}
+.site-header nav a.active{background:rgba(255,255,255,0.12);font-weight:700}
+
+/* Hero — glass card with colorful accents */
+.hero{padding:56px 0}
+.hero-grid{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center}
+.hero-text h2{color:var(--accent-2);margin:0 0 10px;font-size:2rem;text-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.hero-text p{font-size:1rem;color:#0f1724}
+
+.hero-angklung{background:linear-gradient(180deg,var(--glass), rgba(255,255,255,0.85));padding:22px;border-radius:14px;box-shadow:var(--shadow);text-align:center;border:1px solid rgba(255,255,255,0.6)}
+#angklung-set{display:flex;gap:12px;justify-content:center}
+.angklung{background:linear-gradient(180deg,#fff,#FEF7E1);border:2px solid rgba(0,0,0,0.06);padding:20px 16px;border-radius:12px;min-width:66px;cursor:pointer;user-select:none;transition:transform .18s ease, box-shadow .18s, filter .18s;display:flex;align-items:center;justify-content:center;font-weight:700}
+.angklung:hover{transform:translateY(-6px) rotate(-1deg);box-shadow:0 18px 40px rgba(11,110,79,0.12);filter:brightness(1.02)}
+.angklung:active{transform:translateY(6px) rotate(2deg)}
+.angklung.sway{animation:sway .6s cubic-bezier(.22,.9,.35,1)}
+.angklung[data-note]:before{content:'';position:absolute;}
+.hint{color:var(--muted);font-size:.9rem;margin-top:10px}
+
+.pattern{padding:30px 0;background:conic-gradient(from 180deg at 50% 50%, rgba(255,215,102,0.03), transparent 10%)}
+
+.content{padding:28px 0}
+.site-footer{background:linear-gradient(90deg,#fff8e6,#fff);padding:18px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(0,0,0,0.04)}
+
+/* slider */
+.slider{position:relative;margin-top:18px;display:flex;align-items:center}
+.slides{flex:1;min-height:260px;background:linear-gradient(180deg,rgba(255,255,255,0.9),rgba(254,250,240,0.9));border-radius:12px;box-shadow:0 14px 40px rgba(2,6,23,0.06);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.slides img{max-width:100%;height:420px;object-fit:cover;display:none;width:100%;transition:opacity .5s}
+.slides img.active{display:block;opacity:1}
+.prev,.next{background:linear-gradient(180deg,rgba(0,0,0,0.65),rgba(0,0,0,0.45));color:#fff;border:none;padding:12px 14px;border-radius:8px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,0.18)}
+.prev:hover,.next:hover{transform:translateY(-3px)}
+
+.uploader{display:flex;gap:12px;align-items:center}
+.uploader input[type=file]{background:linear-gradient(90deg,var(--accent),var(--secondary));color:#fff;padding:8px;border-radius:8px}
+.uploader button{background:var(--secondary);color:#fff;padding:8px 12px;border-radius:8px;border:none;cursor:pointer}
+
+.contact-form{display:grid;gap:12px;max-width:640px}
+.contact-form label{display:block}
+.contact-form input,.contact-form textarea{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.08);background:rgba(255,255,255,0.9)}
+.contact-form button{background:linear-gradient(90deg,var(--accent),var(--secondary));color:#111;padding:12px 18px;border:none;border-radius:10px;cursor:pointer;font-weight:700}
+
+@keyframes sway{0%{transform:rotate(0)}50%{transform:rotate(-10deg)}100%{transform:rotate(0)}}
+
+@media (max-width:920px){
+  .hero-grid{grid-template-columns:1fr}
+  .slides img{height:260px}
+  .hero-angklung{margin-top:12px}
+}
+

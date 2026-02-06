@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Galeri — Sunda Kreatif</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;700&family=Nunito:wght@300;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <h1 class="brand">Sunda Kreatif</h1>
+      <nav>
+        <a href="index.html">Beranda</a>
+        <a href="about.html">Tentang</a>
+        <a href="gallery.html" class="active">Galeri</a>
+        <a href="contact.html">Kontak</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container content">
+    <h2>Galeri Foto</h2>
+    <p>Tambahkan fotomu (format JPG/PNG). Foto akan muncul di slider di bawah.</p>
+
+    <div class="uploader">
+      <input id="file-input" type="file" accept="image/*" multiple />
+      <button id="clear-btn">Hapus Semua</button>
+    </div>
+
+    <div class="slider" id="slider">
+      <button class="prev" id="prev">‹</button>
+      <div class="slides" id="slides"></div>
+      <button class="next" id="next">›</button>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">© 2026 Sunda Kreatif</div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
